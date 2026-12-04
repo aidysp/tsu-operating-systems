@@ -1,18 +1,10 @@
-CC = gcc
-CFLAGS = -Wall -Wextra -Werror -std=c11 -O2
-TARGET = server
-SRC = server.c
+obj-m += tsulab.o
 
-.PHONY: all clean run
+PWD := $(CURDIR)
 
-all: $(TARGET)
-
-$(TARGET): $(SRC)
-	$(CC) $(CFLAGS) $(SRC) -o $(TARGET)
-
-run: $(TARGET)
-	./$(TARGET)
+all:
+	make -C /lib/modules/$(shell uname -r)/build M=$(PWD) modules
 
 clean:
-	rm -f $(TARGET)
+	make -C /lib/modules/$(shell uname -r)/build M=$(PWD) clean
 
